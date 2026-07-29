@@ -1,155 +1,145 @@
 # Hotel Operations Dashboard
 
-A focused frontend for hotel staff to monitor daily operations and process guest
-service requests. It covers the assignment's core workflow: operational metrics,
-searchable and filterable orders, SLA visibility, payment issues, order details, and
-controlled status updates.
+A frontend application for hotel staff to monitor daily operations and manage guest service requests. The project focuses on the core workflow required for the assignment, including operational metrics, searchable and filterable orders, SLA monitoring, payment issues, order details, and controlled status updates.
 
-## Tech stack
+## Tech Stack
 
-- Bun for package management and project scripts
-- React 19 and TypeScript
-- Vite
-- Tailwind CSS v4
-- React Router v7
-- Radix Dialog for the order drawer
-- Sonner for action feedback
-- Vitest, Testing Library, ESLint, and Prettier
+* Bun for package management
+* React 19 + TypeScript
+* Vite
+* Tailwind CSS v4
+* React Router v7
+* Radix Dialog for the order details drawer
+* Sonner for toast notifications
+* Vitest, Testing Library, ESLint, and Prettier
 
-## Getting started
+## Getting Started
 
 ```bash
 bun install
 bun run dev
 ```
 
-The application is available at `http://localhost:3000`.
+The application runs at `http://localhost:3000`.
 
-## Tests and quality checks
+## Tests and Quality Checks
 
 ```bash
 bun run test
 bun run check
 ```
 
-`check` runs formatting, linting, TypeScript, unit tests, and a production build.
+The `check` command runs formatting, linting, TypeScript type checking, unit tests, and a production build.
 
 ## Features
 
-- Dashboard metrics, average order value, top-selling services, and recent orders
-- Search by guest name, room number, or order ID
-- Status and service filters that work together with search
-- Newest and oldest sorting
-- Full order details in a responsive drawer
-- Enforced lifecycle: New → Acknowledged → In Progress → Completed
-- Cancellation from any non-final state with confirmation
-- SLA highlighting for orders that remain New for more than 15 minutes
-- Clear failed-payment prioritisation
-- Loading, empty, error, retry, and success states
-- Async status updates with pending, success, and failure feedback
-- Responsive sidebar, filters, table, and drawer
+* Dashboard with daily metrics, average order value, top-selling services, and recent orders
+* Search by guest name, room number, or order ID
+* Combined search and filtering by order status and service
+* Sort orders by newest or oldest
+* Responsive order details drawer
+* Controlled order lifecycle (New → Acknowledged → In Progress → Completed)
+* Cancel any non-final order with confirmation
+* SLA warning for orders that stay in **New** for more than 15 minutes
+* Failed payments highlighted for easier prioritization
+* Loading, empty, error, retry, and success states
+* Async status updates with pending, success, and error feedback
+* Responsive layout for desktop and mobile
 
-## Project structure
+## Project Structure
 
 ```text
 src/
   app/          Router setup
-  components/   Shared UI and application layout
-  features/     Dashboard, orders, and their business rules
-  hooks/        Reusable asynchronous data state
-  mocks/        Mock data and simulated API
-  types/        Shared domain types
-  utils/        Formatting and class-name utilities
+  components/   Shared UI and layout
+  features/     Dashboard and Orders features
+  hooks/        Reusable data loading hooks
+  mocks/        Mock API and sample data
+  types/        Shared TypeScript types
+  utils/        Utility functions
 ```
 
-The structure is intentionally shallow. Business rules such as order lifecycle,
-filtering, and SLA calculation live beside the feature that uses them. Shared
-components are extracted only when used by more than one screen or when they make a
-larger screen easier to read.
+I kept the project structure fairly simple. Business logic such as order lifecycle, filtering, and SLA calculation lives close to the feature that uses it. Shared components are only extracted when they're reused across multiple screens or help keep a page easier to maintain.
 
-## Technical decisions
+## Technical Decisions
 
-### State management
+### State Management
 
-Search, filters, sorting, the selected order, and pending action state are local to the
-Orders page because no unrelated screen needs to mutate them. Async loading, error,
-data, and retry behaviour is handled by one small reusable hook.
+I kept search, filters, sorting, selected order, and pending action state inside the Orders page because no other part of the application needs to access them.
 
-A global state library was intentionally avoided. The current state has a single clear
-owner, and adding global state would introduce more indirection than value for this
-scope.
+Instead of introducing a global state library, I used React state since it keeps the data flow straightforward for this size of application.
 
-### Data and API approach
+Loading, error, retry, and data fetching logic are handled by a small reusable hook to avoid repeating the same async state management across pages.
 
-The mock API returns promises with a short delay so the UI behaves like it is talking
-to a backend. Pages depend on API functions rather than importing JSON directly. This
-keeps the mock replaceable by real HTTP requests without restructuring the UI.
+### Data and API
 
-Status updates wait for the simulated API response before changing local data. This is
-a deliberate non-optimistic approach: hotel staff should not see an order transition
-as complete when the server has rejected it.
+The project uses a mock API that returns promises with a short delay to simulate real backend requests. This allows the UI to behave the same way it would with an actual API, including loading and error states.
 
-### Loading and error handling
+Pages communicate with API functions rather than importing mock data directly, making it easier to replace the mock implementation with real HTTP requests later.
 
-Dashboard and Orders display loading skeletons during retrieval. A failed request
-shows a dedicated error state and retry action. Status actions disable their controls
-while pending; failures preserve the previous order and show an error toast.
+For status updates, I wait for the API response before updating the UI. This avoids showing a successful status change if the request eventually fails.
 
-The following URLs make failure states deterministic and easy to review:
+### Loading and Error Handling
 
-- `/?error=dashboard`
-- `/orders?error=orders`
-- `/orders?error=update`
+Both Dashboard and Orders display loading skeletons while data is being fetched.
 
-For page-level failures, **Try again** removes the error flag and reloads the data.
+If a request fails, the page shows a dedicated error state with a retry button. Status actions are disabled while a request is in progress, and failed updates keep the previous order state while displaying an error toast.
 
-### Business rules
+The following URLs can be used to simulate different failure scenarios:
 
-Order lifecycle transitions are defined separately from the UI and tested. Users can
-only advance one stage at a time. Completed and Cancelled are final states, while
-cancellation is available from any non-final state.
+* `/?error=dashboard`
+* `/orders?error=orders`
+* `/orders?error=update`
 
-An SLA breach means an order has remained New for more than 15 minutes. Acknowledged,
-In Progress, Completed, and Cancelled orders are not marked as breached, even if their
-original order time is older.
+For page-level failures, clicking **Try Again** removes the error flag and fetches the data again.
+
+### Business Rules
+
+Order lifecycle rules are separated from the UI and covered by unit tests.
+
+Orders can only move forward one step at a time:
+
+```
+New
+↓
+Acknowledged
+↓
+In Progress
+↓
+Completed
+```
+
+Completed and Cancelled are final states. Any order that hasn't reached a final state can still be cancelled.
+
+An SLA breach occurs when an order stays in the **New** status for more than 15 minutes. Once the order moves to another status, it is no longer considered overdue, regardless of its original creation time.
 
 ## Assumptions
 
-- One staff user is viewing one hotel and one currency.
-- Amount represents the total order amount, not a per-item price.
-- Revenue today includes completed, paid orders in the supplied dashboard data.
-- Average order value excludes cancelled orders.
-- Mock timestamps represent the hotel's current operating day.
-- Authentication, permissions, taxes, refunds, and inventory are outside this
-  assignment's scope.
-- Status changes made in the browser do not persist after a page refresh because there
-  is no backend.
+* A single staff member is managing one hotel.
+* All prices use the same currency.
+* Amount represents the total order value.
+* Revenue today is based on completed and paid orders from the dashboard data.
+* Average order value excludes cancelled orders.
+* Mock timestamps represent the current hotel business day.
+* Authentication, permissions, refunds, taxes, and inventory management are outside the scope of this assignment.
+* Status changes are stored only in memory and reset after refreshing the page.
 
 ## Trade-offs
 
-- The dashboard summary is supplied as mock API data instead of recalculated after
-  every local order update. In production, the backend would be the source of truth
-  for operational metrics.
-- The dataset is small, so client-side filtering and sorting are appropriate.
-  Server-side queries or table virtualisation would be premature here.
-- The table uses horizontal scrolling on narrow screens instead of maintaining a
-  second mobile-only card layout.
-- A native confirmation prompt is used for cancellation. It is accessible and
-  sufficient for the timebox, though a product-specific dialog would offer better
-  visual consistency.
-- TanStack Query, React Hook Form, and Zod were not added because this implementation
-  has a small read surface and no complex form. They would be reconsidered when real
-  API caching and validation requirements exist.
-- Bonus features such as authentication, pagination, real-time updates, and URL-based
-  filters were intentionally left out to prioritise the core workflow.
+* Dashboard metrics are returned by the mock API instead of being recalculated after each local order update. In a production system, these values would come from the backend.
+* Since the dataset is small, client-side filtering and sorting are sufficient. If the number of orders grows significantly, I would switch to server-side filtering or virtualization.
+* The table uses horizontal scrolling on smaller screens instead of maintaining a separate mobile card layout.
+* Order cancellation uses the native browser confirmation dialog. It keeps the implementation simple, although a custom dialog would provide a more consistent user experience.
+* Libraries such as TanStack Query, React Hook Form, and Zod were intentionally left out because the project doesn't yet need advanced caching or complex form validation. I'd consider adding them once the application grows.
 
-## With one more day
+## If I Had One More Day
 
-1. Replace the mock API with a typed backend client and add request cancellation.
-2. Add integration tests for loading, retry, status actions, and cancellation.
-3. Reconcile dashboard metrics after order mutations or invalidate backend queries.
-4. Persist search, filters, and sorting in the URL.
-5. Add pagination or virtualisation for large hotel order volumes.
-6. Replace the native cancellation prompt with an accessible branded dialog.
-7. Run an accessibility audit and test complete keyboard workflows.
-8. Add authentication and scope all requests by hotel or tenant.
+* Replace the mock API with a typed backend client.
+* Add request cancellation using `AbortController`.
+* Add integration tests covering loading, retry, status updates, and cancellation.
+* Keep dashboard metrics synchronized after order updates.
+* Persist search, filters, and sorting in the URL.
+* Add pagination or table virtualization for larger datasets.
+* Replace the native confirmation dialog with a custom accessible dialog.
+* Run a full accessibility audit and improve keyboard navigation.
+* Add authentication and tenant-based data isolation.
