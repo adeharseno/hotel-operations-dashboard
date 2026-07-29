@@ -1,0 +1,139 @@
+{
+  "data": [
+    {
+      "id": "ORD-1001",
+      "guestName": "John Smith",
+      "roomNumber": "204",
+      "service": "Room Service",
+      "quantity": 2,
+      "amount": 45,
+      "currency": "USD",
+      "specialRequest": "Please deliver to the room before 8 PM.",
+      "orderTime": "2026-07-29T06:05:00.000Z",
+      "status": "new",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "ORD-1002",
+      "guestName": "Sarah Johnson",
+      "roomNumber": "312",
+      "service": "Housekeeping",
+      "quantity": 1,
+      "amount": 0,
+      "currency": "USD",
+      "specialRequest": "Please clean the room after 2 PM.",
+      "orderTime": "2026-07-29T05:15:00.000Z",
+      "status": "in-progress",
+      "paymentStatus": "pending"
+    },
+    {
+      "id": "ORD-1003",
+      "guestName": "Michael Tan",
+      "roomNumber": "105",
+      "service": "Laundry",
+      "quantity": 3,
+      "amount": 25,
+      "currency": "USD",
+      "specialRequest": "Express service requested.",
+      "orderTime": "2026-07-29T03:00:00.000Z",
+      "status": "completed",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "ORD-1004",
+      "guestName": "Emma Wilson",
+      "roomNumber": "408",
+      "service": "Extra Bed",
+      "quantity": 1,
+      "amount": 30,
+      "currency": "USD",
+      "specialRequest": "",
+      "orderTime": "2026-07-29T06:20:00.000Z",
+      "status": "acknowledged",
+      "paymentStatus": "pending"
+    },
+    {
+      "id": "ORD-1005",
+      "guestName": "David Lee",
+      "roomNumber": "201",
+      "service": "Spa & Massage",
+      "quantity": 1,
+      "amount": 75,
+      "currency": "USD",
+      "specialRequest": "Preferred time: 7 PM.",
+      "orderTime": "2026-07-29T04:20:00.000Z",
+      "status": "cancelled",
+      "paymentStatus": "failed"
+    },
+    {
+      "id": "ORD-1006",
+      "guestName": "Maya Chen",
+      "roomNumber": "804",
+      "service": "Room Service",
+      "quantity": 1,
+      "amount": 18,
+      "currency": "USD",
+      "specialRequest": "Leave the tray outside the room.",
+      "orderTime": "2026-07-29T06:50:00.000Z",
+      "status": "new",
+      "paymentStatus": "pending"
+    },
+    {
+      "id": "ORD-1007",
+      "guestName": "Rafael Silva",
+      "roomNumber": "315",
+      "service": "Spa & Massage",
+      "quantity": 2,
+      "amount": 120,
+      "currency": "USD",
+      "specialRequest": "Couples massage at 6 PM.",
+      "orderTime": "2026-07-29T02:45:00.000Z",
+      "status": "completed",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "ORD-1008",
+      "guestName": "Aisha Rahman",
+      "roomNumber": "502",
+      "service": "Laundry",
+      "quantity": 4,
+      "amount": 35,
+      "currency": "USD",
+      "specialRequest": "Return before tomorrow morning.",
+      "orderTime": "2026-07-29T05:55:00.000Z",
+      "status": "acknowledged",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "ORD-1009",
+      "guestName": "Noah Williams",
+      "roomNumber": "117",
+      "service": "Housekeeping",
+      "quantity": 1,
+      "amount": 0,
+      "currency": "USD",
+      "specialRequest": "Additional towels and bottled water.",
+      "orderTime": "2026-07-29T05:40:00.000Z",
+      "status": "in-progress",
+      "paymentStatus": "pending"
+    },
+    {
+      "id": "ORD-1010",
+      "guestName": "Sofia Garcia",
+      "roomNumber": "610",
+      "service": "Extra Bed",
+      "quantity": 2,
+      "amount": 60,
+      "currency": "USD",
+      "specialRequest": "Two beds for children.",
+      "orderTime": "2026-07-29T06:35:00.000Z",
+      "status": "acknowledged",
+      "paymentStatus": "failed"
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "pageSize": 20,
+    "total": 10
+  }
+}

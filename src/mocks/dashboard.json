@@ -1,0 +1,27 @@
+{
+  "data": {
+    "metrics": {
+      "activeGuests": 7,
+      "pendingOrders": 2,
+      "revenueToday": 145,
+      "completedOrders": 2,
+      "averageOrderValue": 37,
+      "topSellingServices": [
+        {
+          "service": "Room Service",
+          "orders": 2
+        },
+        {
+          "service": "Housekeeping",
+          "orders": 2
+        },
+        {
+          "service": "Laundry",
+          "orders": 2
+        }
+      ],
+      "currency": "USD"
+    },
+    "generatedAt": "2026-07-29T07:00:00.000Z"
+  }
+}
